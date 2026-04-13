@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-inter: 'Inter Tight', sans-serif;
+  }
+
+  body {
+    /* In v4, we use the theme() function or standard CSS for base layers 
+       to ensure zero build errors */
+    background-color: black;
+    color: white;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: var(--font-inter);
+  }
+}
+
+/* Custom Animation Logic */
+@keyframes vertical-scroll {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+@layer utilities {
+  .animate-vertical-marquee {
+    animation: vertical-scroll 10s linear infinite;
+  }
+
+  /* Smooth fade at edges for the marquee */
+  .mask-fade-y {
+    mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+  }
+}
